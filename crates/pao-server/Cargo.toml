@@ -1,0 +1,13 @@
+[package]
+name = "pao-server"
+description = "Lite local UI: tiny HTTP server on 127.0.0.1 serving a single-file web UI over pao-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+pao-core = { path = "../pao-core" }
+serde_json.workspace = true
+tiny_http.workspace = true
+hex.workspace = true

@@ -1,0 +1,25 @@
+# Separate workspace on purpose: GPUI is heavy and pre-1.0, so it never slows down or breaks the core.
+[workspace]
+
+[package]
+name = "pao-ui"
+description = "M14: native desktop UI for Private Agent One (GPUI)"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[dependencies]
+pao-core = { path = "../pao-core" }
+gpui = "=0.2.2"
+serde_json = "1"
+rodio = { version = "0.20", default-features = false }
+anyhow = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[build-dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "ico"] }
+winresource = "0.1"

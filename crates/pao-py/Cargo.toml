@@ -1,0 +1,16 @@
+[package]
+name = "pao-py"
+description = "PyO3 bindings for pao-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "pao_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pao-core = { path = "../pao-core" }
+serde_json.workspace = true
+pyo3 = { workspace = true, features = ["extension-module", "abi3-py310"] }
